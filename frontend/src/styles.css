@@ -112,3 +112,6 @@ button.ghost { background: var(--panel-bg); color: var(--panel-fg); border: 1px 
 .maplibregl-popup-content { border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.85rem; color: #111827; }
 .popup strong { display: block; font-size: 0.95rem; margin-bottom: 2px; }
 .map-loading { display: grid; place-items: center; background: #0b1220; color: #9ca3af; }
+.notice { color: var(--accent); font-size: 0.85rem; line-height: 1.35; }
+button.link.small { font-size: 0.8rem; align-self: flex-end; padding: 0 0.25rem; text-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+.auth .link { display: block; }

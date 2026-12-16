@@ -97,6 +97,21 @@ export const api = {
     tokenStore.set(access_token);
   },
 
+  requestPasswordReset: (email: string) =>
+    request<{ detail: string }>("/api/auth/password-reset/request", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+  confirmPasswordReset: (token: string, new_password: string) =>
+    request<void>("/api/auth/password-reset/confirm", {
+      method: "POST",
+      body: JSON.stringify({ token, new_password }),
+    }),
+  changePassword: (current_password: string, new_password: string) =>
+    request<void>("/api/auth/change-password", {
+      method: "POST",
+      body: JSON.stringify({ current_password, new_password }),
+    }),
   me: () => request<{ id: number; email: string }>("/api/auth/me"),
   vehicles: (includeOutOfService = false) =>
     request<Vehicle[]>(`/api/vehicles?in_service=${includeOutOfService ? "false" : "true"}`),

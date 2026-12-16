@@ -11,7 +11,9 @@ import {
 import { Favorites } from "./components/Favorites";
 import { FilterPanel } from "./components/FilterPanel";
 import type { MapTheme } from "./components/LiveMap";
+import { ChangePassword } from "./components/ChangePassword";
 import { LoginForm } from "./components/LoginForm";
+import { ResetPasswordForm } from "./components/ResetPasswordForm";
 import { countByMode, filterVehicles, MODES, type Mode } from "./lib/vehicles";
 
 const REFRESH_MS = 15_000;
@@ -41,6 +43,9 @@ function usePolling(fn: () => void, ms: number, enabled = true) {
 
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(() => Boolean(tokenStore.get()));
+  const [resetToken, setResetToken] = useState(() =>
+    new URLSearchParams(window.location.search).get("reset_token"),
+  );
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
@@ -177,7 +182,18 @@ export default function App() {
       </div>
 
       <div className="side right">
-        {loggedIn ? (
+        {resetToken ? (
+          <ResetPasswordForm
+            token={resetToken}
+            onDone={() => {
+              window.history.replaceState(null, "", window.location.pathname);
+              setResetToken(null);
+              tokenStore.clear();
+              setLoggedIn(false);
+            }}
+          />
+        ) : loggedIn ? (
+          <>
           <Favorites
             favorites={favorites}
             alerts={alerts}
@@ -191,6 +207,8 @@ export default function App() {
               await loadMine();
             }}
           />
+          <ChangePassword />
+          </>
         ) : (
           <LoginForm onLoggedIn={() => setLoggedIn(true)} />
         )}

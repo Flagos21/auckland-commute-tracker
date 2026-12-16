@@ -25,6 +25,10 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = ["http://localhost:5173"]
 
+    # Used to build links in emails (password reset).
+    frontend_url: str = "http://localhost:5173"
+    password_reset_minutes: int = 30
+
     @property
     def use_demo_data(self) -> bool:
         return self.demo_mode or not self.at_api_key

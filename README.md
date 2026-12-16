@@ -21,7 +21,9 @@ API contracts, automated tests on both tiers, containerised deployment and CI on
 - **Timetable enrichment**: the static GTFS feed is downloaded and cached daily to turn realtime IDs
   into route numbers, names and modes. Route IDs carry a version suffix that changes with each
   timetable (`906-203` → `906-210`), so matching always goes through the route number.
-- **Accounts** with email + password (bcrypt hashes, JWT bearer tokens).
+- **Accounts** with email + password (bcrypt hashes, JWT bearer tokens), password change and a
+  forgot-password flow with single-use, hashed, 30-minute reset tokens. Until an email provider is
+  configured, reset emails are written to the backend log.
 - **Saved stops** per user, found by name or stop number, each with its own delay threshold and
   shown on the map.
 - **Delay alerts**: the backend joins the live trip updates against your saved stops and flags any
@@ -99,6 +101,9 @@ container, and a `docker compose build`.
 | POST   | `/api/auth/register`     |      | Create an account                            |
 | POST   | `/api/auth/token`        |      | OAuth2 password flow, returns a JWT          |
 | GET    | `/api/auth/me`           | ✓    | Current user                                 |
+| POST   | `/api/auth/password-reset/request` | | Email a single-use reset link (always 202) |
+| POST   | `/api/auth/password-reset/confirm` | | Set a new password with the link's token   |
+| POST   | `/api/auth/change-password` | ✓ | Change password with the current one          |
 | GET    | `/api/vehicles`          |      | Live vehicles (`?route=906&mode=bus&in_service=true`) |
 | GET    | `/api/routes`            |      | Routes with live vehicle counts (`?q=` search) |
 | GET    | `/api/stops/search`      |      | Find stops by name or stop number (`?q=`)    |
