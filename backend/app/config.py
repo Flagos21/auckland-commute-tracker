@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     at_api_key: str | None = None
     at_realtime_url: str = "https://api.at.govt.nz/realtime/legacy"
     at_cache_seconds: int = 15
+    # Static timetable (routes, stops, trips). Public, no key needed.
+    at_gtfs_url: str = "https://gtfs.at.govt.nz/gtfs.zip"
+    gtfs_cache_path: str = "./.cache/gtfs.zip"
+    gtfs_refresh_hours: int = 24
 
     # When true (or when no API key is set) the app serves bundled sample data.
     demo_mode: bool = False

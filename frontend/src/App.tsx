@@ -1,27 +1,71 @@
-import { useCallback, useEffect, useState } from "react";
-import { api, tokenStore, type DelayAlert, type Favorite, type Vehicle } from "./api/client";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  api,
+  tokenStore,
+  type DelayAlert,
+  type Favorite,
+  type Route,
+  type Stop,
+  type Vehicle,
+} from "./api/client";
 import { Favorites } from "./components/Favorites";
+import { FilterPanel } from "./components/FilterPanel";
+import type { MapTheme } from "./components/LiveMap";
 import { LoginForm } from "./components/LoginForm";
-import { VehicleMap } from "./components/VehicleMap";
+import { countByMode, filterVehicles, MODES, type Mode } from "./lib/vehicles";
 
-const REFRESH_MS = 20_000;
+const REFRESH_MS = 15_000;
+
+// MapLibre is ~1 MB: load it in its own chunk so the panels render immediately.
+const LiveMap = lazy(() => import("./components/LiveMap").then((m) => ({ default: m.LiveMap })));
+
+/** Runs `fn` now and every `ms`, pausing while the tab is hidden. */
+function usePolling(fn: () => void, ms: number, enabled = true) {
+  useEffect(() => {
+    if (!enabled) return;
+    let id: ReturnType<typeof setInterval> | undefined;
+    const start = () => {
+      fn();
+      id = setInterval(fn, ms);
+    };
+    const stop = () => clearInterval(id);
+    const onVisibility = () => (document.hidden ? stop() : start());
+    if (!document.hidden) start();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [fn, ms, enabled]);
+}
 
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(() => Boolean(tokenStore.get()));
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [routeFilter, setRouteFilter] = useState("");
+  const [routes, setRoutes] = useState<Route[]>([]);
+  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+  const [route, setRoute] = useState("");
+  const [modes, setModes] = useState<Set<Mode>>(() => new Set(MODES));
+  const [showOutOfService, setShowOutOfService] = useState(false);
+  const [theme, setTheme] = useState<MapTheme>("dark");
+  const [is3d, setIs3d] = useState(true);
   const [favorites, setFavorites] = useState<Favorite[]>([]);
+  const [favStops, setFavStops] = useState<Record<string, Stop>>({});
+  const [focus, setFocus] = useState<Stop | null>(null);
   const [alerts, setAlerts] = useState<DelayAlert[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const loadVehicles = useCallback(async () => {
     try {
-      setVehicles(await api.vehicles(routeFilter || undefined));
+      const [vs, rs] = await Promise.all([api.vehicles(showOutOfService), api.routes()]);
+      setVehicles(vs);
+      setRoutes(rs);
+      setUpdatedAt(new Date());
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load vehicles");
     }
-  }, [routeFilter]);
+  }, [showOutOfService]);
 
   const loadMine = useCallback(async () => {
     try {
@@ -34,71 +78,123 @@ export default function App() {
     }
   }, []);
 
-  useEffect(() => {
-    loadVehicles();
-    const id = setInterval(loadVehicles, REFRESH_MS);
-    return () => clearInterval(id);
-  }, [loadVehicles]);
+  usePolling(loadVehicles, REFRESH_MS);
+  usePolling(loadMine, REFRESH_MS, loggedIn);
 
+  // Resolve coordinates for saved stops (once per stop).
   useEffect(() => {
-    if (!loggedIn) return;
-    loadMine();
-    const id = setInterval(loadMine, REFRESH_MS);
-    return () => clearInterval(id);
-  }, [loggedIn, loadMine]);
+    const missing = favorites.filter((f) => !favStops[f.stop_id]);
+    if (missing.length === 0) return;
+    Promise.all(missing.map((f) => api.stop(f.stop_id).catch(() => null))).then((found) =>
+      setFavStops((prev) => {
+        const next = { ...prev };
+        for (const s of found) if (s) next[s.stop_id] = s;
+        return next;
+      }),
+    );
+  }, [favorites, favStops]);
+
+  const visible = useMemo(() => filterVehicles(vehicles, { modes, route }), [vehicles, modes, route]);
+  const counts = useMemo(
+    () => countByMode(filterVehicles(vehicles, { modes: new Set(MODES), route })),
+    [vehicles, route],
+  );
+  const savedStops = useMemo(
+    () => favorites.map((f) => favStops[f.stop_id]).filter((s): s is Stop => Boolean(s)),
+    [favorites, favStops],
+  );
+  const routeIsValid = routes.some((r) => r.short_name.toUpperCase() === route.trim().toUpperCase());
 
   return (
-    <div className="layout">
-      <header>
-        <h1>Auckland Commute Tracker</h1>
-        {loggedIn && (
-          <button
-            className="link"
-            onClick={() => {
-              tokenStore.clear();
-              setLoggedIn(false);
-            }}
-          >
-            Sign out
+    <div className={`app theme-${theme}`}>
+      <Suspense fallback={<div className="map map-loading">Loading map…</div>}>
+        <LiveMap
+          vehicles={visible}
+          stops={savedStops}
+          theme={theme}
+          is3d={is3d}
+          fitKey={routeIsValid ? route.trim().toUpperCase() : ""}
+          focus={focus}
+        />
+      </Suspense>
+
+      <header className="topbar">
+        <h1>
+          Auckland <span>Live</span>
+        </h1>
+        <div className="row">
+          <button type="button" className="ghost" onClick={() => setIs3d((v) => !v)}>
+            {is3d ? "2D" : "3D"}
           </button>
-        )}
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+          >
+            {theme === "dark" ? "Light map" : "Dark map"}
+          </button>
+          {loggedIn && (
+            <button
+              type="button"
+              className="ghost"
+              onClick={() => {
+                tokenStore.clear();
+                setLoggedIn(false);
+                setFavorites([]);
+              }}
+            >
+              Sign out
+            </button>
+          )}
+        </div>
       </header>
-      <main>
-        <section className="map-panel">
-          <div className="toolbar">
-            <input
-              placeholder="Filter by route (e.g. NX1-203)"
-              value={routeFilter}
-              onChange={(e) => setRouteFilter(e.target.value)}
-            />
-            <span className="muted">{vehicles.length} vehicles live</span>
-          </div>
-          {error && (
-            <p role="alert" className="error">
-              {error}
-            </p>
-          )}
-          <VehicleMap vehicles={vehicles} />
-        </section>
-        <aside>
-          {loggedIn ? (
-            <Favorites
-              favorites={favorites}
-              alerts={alerts}
-              onAdd={async (s, l, m) => {
-                await api.addFavorite(s, l, m);
-                await loadMine();
-              }}
-              onDelete={async (id) => {
-                await api.deleteFavorite(id);
-                await loadMine();
-              }}
-            />
-          ) : (
-            <LoginForm onLoggedIn={() => setLoggedIn(true)} />
-          )}
-        </aside>
-      </main>
+
+      <div className="side left">
+        <FilterPanel
+          routes={routes}
+          route={route}
+          onRoute={setRoute}
+          modes={modes}
+          onToggleMode={(m) =>
+            setModes((prev) => {
+              const next = new Set(prev);
+              if (next.has(m)) next.delete(m);
+              else next.add(m);
+              return next;
+            })
+          }
+          counts={counts}
+          shown={visible.length}
+          showOutOfService={showOutOfService}
+          onShowOutOfService={setShowOutOfService}
+          updatedAt={updatedAt}
+        />
+        {error && (
+          <p role="alert" className="panel error">
+            {error}
+          </p>
+        )}
+      </div>
+
+      <div className="side right">
+        {loggedIn ? (
+          <Favorites
+            favorites={favorites}
+            alerts={alerts}
+            onFocus={(id) => favStops[id] && setFocus({ ...favStops[id] })}
+            onAdd={async (s, l, m) => {
+              await api.addFavorite(s, l, m);
+              await loadMine();
+            }}
+            onDelete={async (id) => {
+              await api.deleteFavorite(id);
+              await loadMine();
+            }}
+          />
+        ) : (
+          <LoginForm onLoggedIn={() => setLoggedIn(true)} />
+        )}
+      </div>
     </div>
   );
 }

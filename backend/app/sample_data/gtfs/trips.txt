@@ -1,0 +1,2 @@
+route_id,service_id,trip_id
+NX1-209,wk,demo-trip-0

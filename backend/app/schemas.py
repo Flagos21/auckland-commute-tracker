@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -41,11 +42,18 @@ class FavoriteOut(BaseModel):
     delay_alert_minutes: int
 
 
+Mode = Literal["bus", "train", "ferry", "other"]
+
+
 class Vehicle(BaseModel):
     vehicle_id: str
     label: str | None = None
     route_id: str | None = None
+    route_short_name: str | None = None
+    route_long_name: str | None = None
+    mode: Mode = "other"
     trip_id: str | None = None
+    in_service: bool = False
     latitude: float
     longitude: float
     bearing: float | None = None
@@ -66,3 +74,19 @@ class DelayAlert(BaseModel):
     label: str
     threshold_minutes: int
     delays: list[StopDelay]
+
+
+class Route(BaseModel):
+    route_id: str
+    short_name: str
+    long_name: str | None = None
+    mode: Mode = "other"
+    active_vehicles: int = 0
+
+
+class Stop(BaseModel):
+    stop_id: str
+    code: str | None = None
+    name: str
+    latitude: float
+    longitude: float

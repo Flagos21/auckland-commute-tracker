@@ -28,8 +28,9 @@ export function LoginForm({ onLoggedIn }: Props) {
   }
 
   return (
-    <form className="card auth" onSubmit={submit} aria-label="authentication">
+    <form className="panel auth" onSubmit={submit} aria-label="authentication">
       <h2>{mode === "login" ? "Sign in" : "Create account"}</h2>
+      <p className="muted help">Sign in to save your stops and get delay alerts.</p>
       <label>
         Email
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
