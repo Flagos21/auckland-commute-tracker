@@ -8,10 +8,17 @@ interface Props {
   onAdd: (stopId: string, label: string, minutes: number) => Promise<void>;
   onDelete: (id: number) => Promise<void>;
   onFocus?: (stopId: string) => void;
+  onLocate?: (lat: number, lon: number) => void;
+  /** Stop chosen elsewhere (e.g. tapped on the map). Leave undefined to manage it here. */
+  picked?: Stop | null;
+  onPickedChange?: (s: Stop | null) => void;
 }
 
-export function Favorites({ favorites, alerts, onAdd, onDelete, onFocus }: Props) {
-  const [picked, setPicked] = useState<Stop | null>(null);
+export function Favorites(props: Props) {
+  const { favorites, alerts, onAdd, onDelete, onFocus, onLocate } = props;
+  const [ownPicked, setOwnPicked] = useState<Stop | null>(null);
+  const picked = props.picked !== undefined ? props.picked : ownPicked;
+  const setPicked = (s: Stop | null) => (props.onPickedChange ?? setOwnPicked)(s);
   const [minutes, setMinutes] = useState(5);
   const [error, setError] = useState<string | null>(null);
 
@@ -21,7 +28,8 @@ export function Favorites({ favorites, alerts, onAdd, onDelete, onFocus }: Props
     if (!picked) return;
     setError(null);
     try {
-      await onAdd(picked.stop_id, picked.name, minutes);
+      const towards = picked.headsigns?.[0];
+      await onAdd(picked.stop_id, towards ? `${picked.name} → ${towards}` : picked.name, minutes);
       setPicked(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not save stop");
@@ -32,8 +40,8 @@ export function Favorites({ favorites, alerts, onAdd, onDelete, onFocus }: Props
     <section className="panel">
       <h2>My stops</h2>
       <p className="muted help">
-        Save the stops you use. They show up in yellow on the map and turn orange here when a
-        service arriving there is running later than your limit.
+        Save the stops you use (home, work…). They show in yellow on the map, and turn orange here
+        when a bus, train or ferry arriving there is later than your limit.
       </p>
       {favorites.length === 0 && <p className="muted">No saved stops yet.</p>}
       <ul className="favorites">
@@ -60,6 +68,12 @@ export function Favorites({ favorites, alerts, onAdd, onDelete, onFocus }: Props
           <p>
             <strong>{picked.name}</strong>
             {picked.code && <span className="muted"> · Stop {picked.code}</span>}
+            {picked.headsigns?.length ? (
+              <span className="towards">towards {picked.headsigns.slice(0, 2).join(" · ")}</span>
+            ) : null}
+            {picked.routes?.length ? (
+              <span className="muted">Routes {picked.routes.join(", ")}</span>
+            ) : null}
           </p>
           <label className="field inline">
             Alert me when late by
@@ -83,7 +97,7 @@ export function Favorites({ favorites, alerts, onAdd, onDelete, onFocus }: Props
           </div>
         </div>
       ) : (
-        <StopSearch onPick={setPicked} />
+        <StopSearch onPick={setPicked} onLocate={onLocate} />
       )}
       {error && (
         <p role="alert" className="error">

@@ -57,6 +57,8 @@ export default function App() {
   const [favorites, setFavorites] = useState<Favorite[]>([]);
   const [favStops, setFavStops] = useState<Record<string, Stop>>({});
   const [focus, setFocus] = useState<Stop | null>(null);
+  const [homeKey, setHomeKey] = useState(0);
+  const [pickedStop, setPickedStop] = useState<Stop | null>(null);
   const [alerts, setAlerts] = useState<DelayAlert[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -120,6 +122,9 @@ export default function App() {
           is3d={is3d}
           fitKey={routeIsValid ? route.trim().toUpperCase() : ""}
           focus={focus}
+          homeKey={homeKey}
+          canSave={loggedIn}
+          onSaveStop={setPickedStop}
         />
       </Suspense>
 
@@ -128,6 +133,9 @@ export default function App() {
           Auckland <span>Live</span>
         </h1>
         <div className="row">
+          <button type="button" className="ghost" onClick={() => setHomeKey((k) => k + 1)}>
+            Back to Auckland
+          </button>
           <button type="button" className="ghost" onClick={() => setIs3d((v) => !v)}>
             {is3d ? "2D" : "3D"}
           </button>
@@ -198,6 +206,11 @@ export default function App() {
             favorites={favorites}
             alerts={alerts}
             onFocus={(id) => favStops[id] && setFocus({ ...favStops[id] })}
+            picked={pickedStop}
+            onPickedChange={setPickedStop}
+            onLocate={(lat, lon) =>
+              setFocus({ stop_id: "me", code: null, name: "You", latitude: lat, longitude: lon })
+            }
             onAdd={async (s, l, m) => {
               await api.addFavorite(s, l, m);
               await loadMine();

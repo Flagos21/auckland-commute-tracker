@@ -28,6 +28,9 @@ export interface Stop {
   name: string;
   latitude: number;
   longitude: number;
+  routes?: string[];
+  headsigns?: string[];
+  distance_m?: number | null;
 }
 
 export interface Favorite {
@@ -118,6 +121,8 @@ export const api = {
   routes: () => request<Route[]>("/api/routes"),
   searchStops: (q: string, signal?: AbortSignal) =>
     request<Stop[]>(`/api/stops/search?q=${encodeURIComponent(q)}`, { signal }),
+  nearbyStops: (lat: number, lon: number, radius = 1000) =>
+    request<Stop[]>(`/api/stops/nearby?lat=${lat}&lon=${lon}&radius=${radius}`),
   stop: (id: string) => request<Stop>(`/api/stops/${encodeURIComponent(id)}`),
   favorites: () => request<Favorite[]>("/api/favorites"),
   addFavorite: (stop_id: string, label: string, delay_alert_minutes: number) =>

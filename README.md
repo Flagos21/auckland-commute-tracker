@@ -24,8 +24,11 @@ API contracts, automated tests on both tiers, containerised deployment and CI on
 - **Accounts** with email + password (bcrypt hashes, JWT bearer tokens), password change and a
   forgot-password flow with single-use, hashed, 30-minute reset tokens. Until an email provider is
   configured, reset emails are written to the backend log.
-- **Saved stops** per user, found by name or stop number, each with its own delay threshold and
-  shown on the map.
+- **Saved stops** per user, each with its own delay threshold and shown on the map. Three ways to
+  find a stop: search by name or stop number, "stops near me" (browser geolocation), or zoom in
+  and tap any stop on the map. Stops with the same name (one per side of the road) are told apart
+  by destination ("towards Britomart") and the routes that serve them, derived from `stop_times`.
+- The map is bounded to the Auckland region, with a one-click "Back to Auckland" view.
 - **Delay alerts**: the backend joins the live trip updates against your saved stops and flags any
   service arriving later than your threshold.
 - **Demo mode**: runs with bundled sample data when no API key is configured, so anyone can clone
@@ -107,7 +110,9 @@ container, and a `docker compose build`.
 | GET    | `/api/vehicles`          |      | Live vehicles (`?route=906&mode=bus&in_service=true`) |
 | GET    | `/api/routes`            |      | Routes with live vehicle counts (`?q=` search) |
 | GET    | `/api/stops/search`      |      | Find stops by name or stop number (`?q=`)    |
-| GET    | `/api/stops/{id}`        |      | Stop details and coordinates                 |
+| GET    | `/api/stops/nearby`      |      | Closest stops to `lat`/`lon`, with distance  |
+| GET    | `/api/stops/geojson`     |      | All stops for the map layer (ETag cached)    |
+| GET    | `/api/stops/{id}`        |      | Stop details, routes and destinations        |
 | GET    | `/api/favorites`         | ✓    | List saved stops                             |
 | POST   | `/api/favorites`         | ✓    | Save a stop with a delay threshold           |
 | PATCH  | `/api/favorites/{id}`    | ✓    | Update label or threshold                    |

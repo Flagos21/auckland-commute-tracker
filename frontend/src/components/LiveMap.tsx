@@ -16,6 +16,12 @@ import { MODE_COLORS, MODE_LABELS, secondsAgo, toFeatureCollection, type Mode } 
 setWorkerUrl(workerUrl);
 
 const AUCKLAND: [number, number] = [174.7633, -36.8485];
+const HOME = { center: AUCKLAND, zoom: 11.5 };
+// The AT network: Wellsford in the north to Pukekohe in the south, Waiheke to the west coast.
+const AUCKLAND_REGION: [[number, number], [number, number]] = [
+  [173.9, -37.55],
+  [175.75, -36.05],
+];
 const STYLES = {
   light: "https://tiles.openfreemap.org/styles/positron",
   dark: "https://tiles.openfreemap.org/styles/dark",
@@ -50,6 +56,11 @@ interface Props {
   /** Changes whenever the map should zoom to fit the current vehicles (e.g. a route was picked). */
   fitKey: string;
   focus: Stop | null;
+  /** Increment to fly back to the Auckland overview. */
+  homeKey: number;
+  canSave: boolean;
+  /** "Save this stop" in a stop's popup. */
+  onSaveStop: (stop: Stop) => void;
 }
 
 /** White arrow drawn on a canvas, tinted per vehicle through SDF. */
@@ -91,6 +102,47 @@ function popupContent(props: Record<string, unknown>): HTMLElement {
   return el;
 }
 
+function stopPopupContent(
+  props: Record<string, unknown>,
+  canSave: boolean,
+  onSave: () => void,
+): HTMLElement {
+  const el = document.createElement("div");
+  el.className = "popup";
+  const title = document.createElement("strong");
+  title.textContent = String(props.name);
+  el.append(title);
+  const meta = document.createElement("div");
+  meta.textContent = props.code ? `Stop ${props.code}` : "Stop";
+  el.append(meta);
+  if (props.towards) {
+    const t = document.createElement("div");
+    t.className = "towards";
+    t.textContent = `towards ${props.towards}`;
+    el.append(t);
+  }
+  const routes = String(props.routes || "").split(" ").filter(Boolean);
+  if (routes.length) {
+    const r = document.createElement("div");
+    r.className = "routes";
+    for (const name of routes.slice(0, 12)) {
+      const pill = document.createElement("span");
+      pill.textContent = name;
+      r.append(pill);
+    }
+    if (routes.length > 12) r.append(` +${routes.length - 12}`);
+    el.append(r);
+  }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "save";
+  btn.textContent = canSave ? "Save this stop" : "Sign in to save stops";
+  btn.disabled = !canSave;
+  btn.addEventListener("click", onSave);
+  el.append(btn);
+  return el;
+}
+
 function addOverlay(map: MapLibreMap) {
   // 3D buildings from the basemap's own vector tiles, if the style doesn't already extrude them.
   const vector = Object.entries(map.getStyle().sources).find(([, s]) => s.type === "vector")?.[0];
@@ -117,6 +169,40 @@ function addOverlay(map: MapLibreMap) {
   }
 
   if (!map.hasImage("act-arrow")) map.addImage("act-arrow", arrowImage(), { sdf: true });
+
+  // Every stop in the network, only drawn once zoomed in to street level.
+  map.addSource("act-allstops", {
+    type: "geojson",
+    data: `${window.location.origin}/api/stops/geojson`,
+  });
+  map.addLayer({
+    id: "act-allstops",
+    type: "circle",
+    source: "act-allstops",
+    minzoom: 14,
+    paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 14, 3, 17, 7],
+      "circle-color": "#e5e7eb",
+      "circle-stroke-color": "#374151",
+      "circle-stroke-width": 1.5,
+      "circle-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 15, 1],
+    },
+  });
+  map.addLayer({
+    id: "act-allstops-label",
+    type: "symbol",
+    source: "act-allstops",
+    minzoom: 16,
+    layout: {
+      "text-field": ["get", "name"],
+      "text-size": 11,
+      "text-offset": [0, 1.2],
+      "text-anchor": "top",
+      "text-font": ["Noto Sans Regular"],
+      "text-optional": true,
+    },
+    paint: { "text-color": "#9ca3af", "text-halo-color": "#111827", "text-halo-width": 1 },
+  });
 
   map.addSource("act-stops", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({
@@ -197,12 +283,24 @@ function addOverlay(map: MapLibreMap) {
   });
 }
 
-export function LiveMap({ vehicles, stops, theme, is3d, fitKey, focus }: Props) {
+export function LiveMap({
+  vehicles,
+  stops,
+  theme,
+  is3d,
+  fitKey,
+  focus,
+  homeKey,
+  canSave,
+  onSaveStop,
+}: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [styleReady, setStyleReady] = useState(0);
   const latest = useRef({ vehicles, stops });
   latest.current = { vehicles, stops };
+  const callbacks = useRef({ canSave, onSaveStop });
+  callbacks.current = { canSave, onSaveStop };
 
   // Create the map once.
   useEffect(() => {
@@ -210,8 +308,10 @@ export function LiveMap({ vehicles, stops, theme, is3d, fitKey, focus }: Props) 
     const map = new MapLibreMap({
       container: container.current,
       style: STYLES[theme],
-      center: AUCKLAND,
-      zoom: 11.5,
+      ...HOME,
+      minZoom: 8,
+      maxBounds: AUCKLAND_REGION,
+      renderWorldCopies: false,
       pitch: is3d ? 55 : 0,
       bearing: is3d ? -17 : 0,
       maxPitch: 75,
@@ -240,8 +340,36 @@ export function LiveMap({ vehicles, stops, theme, is3d, fitKey, focus }: Props) 
         .setDOMContent(popupContent(f.properties))
         .addTo(map);
     });
-    map.on("mouseenter", "act-vehicles", () => (map.getCanvas().style.cursor = "pointer"));
-    map.on("mouseleave", "act-vehicles", () => (map.getCanvas().style.cursor = ""));
+    map.on("click", "act-allstops", (e: MapLayerMouseEvent) => {
+      // A vehicle on top of a stop wins.
+      if (map.queryRenderedFeatures(e.point, { layers: ["act-vehicles"] }).length) return;
+      const f = e.features?.[0];
+      if (!f || f.geometry.type !== "Point") return;
+      const [lon, lat] = f.geometry.coordinates as [number, number];
+      const p = f.properties;
+      const stop: Stop = {
+        stop_id: String(p.id),
+        code: p.code ? String(p.code) : null,
+        name: String(p.name),
+        latitude: lat,
+        longitude: lon,
+        routes: String(p.routes || "").split(" ").filter(Boolean),
+        headsigns: String(p.towards || "").split(" · ").filter(Boolean),
+      };
+      popup
+        .setLngLat([lon, lat])
+        .setDOMContent(
+          stopPopupContent(p, callbacks.current.canSave, () => {
+            callbacks.current.onSaveStop(stop);
+            popup.remove();
+          }),
+        )
+        .addTo(map);
+    });
+    for (const layer of ["act-vehicles", "act-allstops"]) {
+      map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
+    }
 
     mapRef.current = map;
     return () => {
@@ -297,6 +425,12 @@ export function LiveMap({ vehicles, stops, theme, is3d, fitKey, focus }: Props) 
   useEffect(() => {
     if (focus) mapRef.current?.flyTo({ center: [focus.longitude, focus.latitude], zoom: 16 });
   }, [focus]);
+
+  useEffect(() => {
+    if (homeKey)
+      mapRef.current?.flyTo({ ...HOME, pitch: is3d ? 55 : 0, bearing: is3d ? -17 : 0 });
+    // is3d is read, not watched: toggling 3D shouldn't fly home.
+  }, [homeKey]);
 
   return <div ref={container} className="map" aria-label="Live vehicle map" />;
 }
