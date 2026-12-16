@@ -1,10 +1,10 @@
 from collections import Counter
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Query
 
 from app.deps import GtfsDep, RealtimeDep
-from app.schemas import Route, Stop, Vehicle
+from app.schemas import Route, Vehicle
 
 router = APIRouter(prefix="/api", tags=["network"])
 
@@ -75,36 +75,3 @@ def list_routes(
             if r.short_name.upper().startswith(needle) or needle in (r.long_name or "").upper()
         ]
     return sorted(result, key=lambda r: (-r.active_vehicles, r.short_name))
-
-
-@router.get("/stops/search", response_model=list[Stop])
-def search_stops(
-    gtfs: GtfsDep,
-    q: Annotated[str, Query(min_length=2, max_length=80)],
-    limit: Annotated[int, Query(ge=1, le=25)] = 10,
-) -> list[Stop]:
-    """Find stops by name ("Britomart") or by the number printed on the stop sign."""
-    return [
-        Stop(
-            stop_id=s.stop_id,
-            code=s.code,
-            name=s.name,
-            latitude=s.latitude,
-            longitude=s.longitude,
-        )
-        for s in gtfs.index.search_stops(q, limit)
-    ]
-
-
-@router.get("/stops/{stop_id}", response_model=Stop)
-def get_stop(stop_id: str, gtfs: GtfsDep) -> Stop:
-    for s in gtfs.index.stops:
-        if s.stop_id == stop_id:
-            return Stop(
-                stop_id=s.stop_id,
-                code=s.code,
-                name=s.name,
-                latitude=s.latitude,
-                longitude=s.longitude,
-            )
-    raise HTTPException(404, "Stop not found")

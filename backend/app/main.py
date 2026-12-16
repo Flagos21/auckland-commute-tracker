@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from app.config import get_settings
 from app.db import Base, engine
 from app.deps import get_gtfs
-from app.routers import auth, favorites, vehicles
+from app.routers import auth, favorites, stops, vehicles
 from app.services.at_realtime import RealtimeUnavailable
 
 
@@ -47,6 +47,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(favorites.router)
     app.include_router(vehicles.router)
+    app.include_router(stops.router)
     return app
 
 

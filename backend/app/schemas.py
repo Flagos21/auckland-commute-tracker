@@ -104,3 +104,6 @@ class Stop(BaseModel):
     name: str
     latitude: float
     longitude: float
+    routes: list[str] = []
+    headsigns: list[str] = []
+    distance_m: int | None = None
