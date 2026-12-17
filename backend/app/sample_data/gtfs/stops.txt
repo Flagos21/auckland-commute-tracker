@@ -1,0 +1,9 @@
+stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type
+7148-1,7148,Britomart Train Station,-36.8443,174.7676,0
+1315-4,1315,Newmarket Train Station,-36.8698,174.7781,0
+8502-3,8502,Downtown Ferry Terminal Pier 2,-36.8431,174.7662,0
+1000-1,1000,Britomart Bus Station Stop A,-36.8446,174.7683,0
+3360-2,3360,Akoranga Busway Station,-36.8073,174.7553,0
+4770-1,4770,Karangahape Road,-36.8581,174.7578,0
+4777-1,4777,Karangahape Road,-36.8583,174.7581,0
+PS-1,,Britomart (parent station),-36.8443,174.7676,1

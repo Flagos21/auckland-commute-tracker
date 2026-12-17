@@ -9,13 +9,9 @@
    {
     "id": "v0",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-0",
-      "route_id": "NX1-203"
-     },
      "position": {
-      "latitude": -36.86964,
-      "longitude": 174.707436,
+      "latitude": -36.873163,
+      "longitude": 174.700453,
       "bearing": 0,
       "speed": 1.0
      },
@@ -23,6 +19,10 @@
      "vehicle": {
       "id": "50000",
       "label": "AT 5000"
+     },
+     "trip": {
+      "trip_id": "demo-trip-0",
+      "route_id": "NX1-203"
      }
     }
    },
@@ -46,13 +46,9 @@
    {
     "id": "v1",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-1",
-      "route_id": "INN-202"
-     },
      "position": {
-      "latitude": -36.897204,
-      "longitude": 174.776546,
+      "latitude": -36.905322,
+      "longitude": 174.778202,
       "bearing": 135,
       "speed": 0.5
      },
@@ -60,6 +56,10 @@
      "vehicle": {
       "id": "50001",
       "label": "AT 5001"
+     },
+     "trip": {
+      "trip_id": "demo-trip-1",
+      "route_id": "INN-202"
      }
     }
    },
@@ -83,13 +83,9 @@
    {
     "id": "v2",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-2",
-      "route_id": "OUT-202"
-     },
      "position": {
-      "latitude": -36.858319,
-      "longitude": 174.721806,
+      "latitude": -36.859956,
+      "longitude": 174.716619,
       "bearing": 270,
       "speed": 0.8
      },
@@ -97,6 +93,10 @@
      "vehicle": {
       "id": "50002",
       "label": "AT 5002"
+     },
+     "trip": {
+      "trip_id": "demo-trip-2",
+      "route_id": "OUT-202"
      }
     }
    },
@@ -120,13 +120,9 @@
    {
     "id": "v3",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-3",
-      "route_id": "70-203"
-     },
      "position": {
-      "latitude": -36.893644,
-      "longitude": 174.719018,
+      "latitude": -36.901168,
+      "longitude": 174.713483,
       "bearing": 0,
       "speed": 8.1
      },
@@ -134,6 +130,10 @@
      "vehicle": {
       "id": "50003",
       "label": "AT 5003"
+     },
+     "trip": {
+      "trip_id": "demo-trip-3",
+      "route_id": "70-203"
      }
     }
    },
@@ -157,13 +157,9 @@
    {
     "id": "v4",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-4",
-      "route_id": "WEST-201"
-     },
      "position": {
-      "latitude": -36.902549,
-      "longitude": 174.718673,
+      "latitude": -36.911557,
+      "longitude": 174.713095,
       "bearing": 90,
       "speed": 4.1
      },
@@ -171,6 +167,10 @@
      "vehicle": {
       "id": "50004",
       "label": "AT 5004"
+     },
+     "trip": {
+      "trip_id": "demo-trip-4",
+      "route_id": "WEST-201"
      }
     }
    },
@@ -194,13 +194,9 @@
    {
     "id": "v5",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-5",
-      "route_id": "NX1-203"
-     },
      "position": {
-      "latitude": -36.843618,
-      "longitude": 174.774646,
+      "latitude": -36.842804,
+      "longitude": 174.776064,
       "bearing": 90,
       "speed": 1.4
      },
@@ -208,6 +204,10 @@
      "vehicle": {
       "id": "50005",
       "label": "AT 5005"
+     },
+     "trip": {
+      "trip_id": "demo-trip-5",
+      "route_id": "DEV-201"
      }
     }
    },
@@ -216,7 +216,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-5",
-      "route_id": "NX1-203"
+      "route_id": "DEV-201"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -231,13 +231,9 @@
    {
     "id": "v6",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-6",
-      "route_id": "INN-202"
-     },
      "position": {
-      "latitude": -36.83183,
-      "longitude": 174.742884,
+      "latitude": -36.829052,
+      "longitude": 174.740332,
       "bearing": 45,
       "speed": 7.9
      },
@@ -245,6 +241,10 @@
      "vehicle": {
       "id": "50006",
       "label": "AT 5006"
+     },
+     "trip": {
+      "trip_id": "demo-trip-6",
+      "route_id": "NX1-203"
      }
     }
    },
@@ -253,7 +253,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-6",
-      "route_id": "INN-202"
+      "route_id": "NX1-203"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -268,13 +268,9 @@
    {
     "id": "v7",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-7",
-      "route_id": "OUT-202"
-     },
      "position": {
-      "latitude": -36.883785,
-      "longitude": 174.792164,
+      "latitude": -36.889666,
+      "longitude": 174.795772,
       "bearing": 270,
       "speed": 10.9
      },
@@ -282,6 +278,10 @@
      "vehicle": {
       "id": "50007",
       "label": "AT 5007"
+     },
+     "trip": {
+      "trip_id": "demo-trip-7",
+      "route_id": "INN-202"
      }
     }
    },
@@ -290,7 +290,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-7",
-      "route_id": "OUT-202"
+      "route_id": "INN-202"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -305,13 +305,9 @@
    {
     "id": "v8",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-8",
-      "route_id": "70-203"
-     },
      "position": {
-      "latitude": -36.838233,
-      "longitude": 174.75581,
+      "latitude": -36.836521,
+      "longitude": 174.754873,
       "bearing": 180,
       "speed": 3.5
      },
@@ -319,6 +315,10 @@
      "vehicle": {
       "id": "50008",
       "label": "AT 5008"
+     },
+     "trip": {
+      "trip_id": "demo-trip-8",
+      "route_id": "OUT-202"
      }
     }
    },
@@ -327,7 +327,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-8",
-      "route_id": "70-203"
+      "route_id": "OUT-202"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -342,13 +342,9 @@
    {
     "id": "v9",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-9",
-      "route_id": "WEST-201"
-     },
      "position": {
-      "latitude": -36.824621,
-      "longitude": 174.722355,
+      "latitude": -36.820641,
+      "longitude": 174.717237,
       "bearing": 180,
       "speed": 7.4
      },
@@ -356,6 +352,10 @@
      "vehicle": {
       "id": "50009",
       "label": "AT 5009"
+     },
+     "trip": {
+      "trip_id": "demo-trip-9",
+      "route_id": "70-203"
      }
     }
    },
@@ -364,7 +364,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-9",
-      "route_id": "WEST-201"
+      "route_id": "70-203"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -379,13 +379,9 @@
    {
     "id": "v10",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-10",
-      "route_id": "NX1-203"
-     },
      "position": {
-      "latitude": -36.820967,
-      "longitude": 174.72937,
+      "latitude": -36.816378,
+      "longitude": 174.725129,
       "bearing": 45,
       "speed": 1.7
      },
@@ -393,6 +389,10 @@
      "vehicle": {
       "id": "50010",
       "label": "AT 5010"
+     },
+     "trip": {
+      "trip_id": "demo-trip-10",
+      "route_id": "WEST-201"
      }
     }
    },
@@ -401,7 +401,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-10",
-      "route_id": "NX1-203"
+      "route_id": "WEST-201"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -416,13 +416,9 @@
    {
     "id": "v11",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-11",
-      "route_id": "INN-202"
-     },
      "position": {
-      "latitude": -36.888705,
-      "longitude": 174.738029,
+      "latitude": -36.895405,
+      "longitude": 174.73487,
       "bearing": 315,
       "speed": 5.9
      },
@@ -430,6 +426,10 @@
      "vehicle": {
       "id": "50011",
       "label": "AT 5011"
+     },
+     "trip": {
+      "trip_id": "demo-trip-11",
+      "route_id": "DEV-201"
      }
     }
    },
@@ -438,7 +438,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-11",
-      "route_id": "INN-202"
+      "route_id": "DEV-201"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -453,13 +453,9 @@
    {
     "id": "v12",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-12",
-      "route_id": "OUT-202"
-     },
      "position": {
-      "latitude": -36.899186,
-      "longitude": 174.772592,
+      "latitude": -36.907633,
+      "longitude": 174.773754,
       "bearing": 225,
       "speed": 4.8
      },
@@ -467,6 +463,10 @@
      "vehicle": {
       "id": "50012",
       "label": "AT 5012"
+     },
+     "trip": {
+      "trip_id": "demo-trip-12",
+      "route_id": "NX1-203"
      }
     }
    },
@@ -475,7 +475,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-12",
-      "route_id": "OUT-202"
+      "route_id": "NX1-203"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -490,13 +490,9 @@
    {
     "id": "v13",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-13",
-      "route_id": "70-203"
-     },
      "position": {
-      "latitude": -36.837176,
-      "longitude": 174.776083,
+      "latitude": -36.835288,
+      "longitude": 174.777681,
       "bearing": 315,
       "speed": 1.0
      },
@@ -504,6 +500,10 @@
      "vehicle": {
       "id": "50013",
       "label": "AT 5013"
+     },
+     "trip": {
+      "trip_id": "demo-trip-13",
+      "route_id": "INN-202"
      }
     }
    },
@@ -512,7 +512,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-13",
-      "route_id": "70-203"
+      "route_id": "INN-202"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -527,13 +527,9 @@
    {
     "id": "v14",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-14",
-      "route_id": "WEST-201"
-     },
      "position": {
-      "latitude": -36.795138,
-      "longitude": 174.759156,
+      "latitude": -36.786245,
+      "longitude": 174.758638,
       "bearing": 45,
       "speed": 0.8
      },
@@ -541,6 +537,10 @@
      "vehicle": {
       "id": "50014",
       "label": "AT 5014"
+     },
+     "trip": {
+      "trip_id": "demo-trip-14",
+      "route_id": "OUT-202"
      }
     }
    },
@@ -549,7 +549,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-14",
-      "route_id": "WEST-201"
+      "route_id": "OUT-202"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -564,13 +564,9 @@
    {
     "id": "v15",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-15",
-      "route_id": "NX1-203"
-     },
      "position": {
-      "latitude": -36.871347,
-      "longitude": 174.775771,
+      "latitude": -36.875155,
+      "longitude": 174.77733,
       "bearing": 315,
       "speed": 4.0
      },
@@ -578,6 +574,10 @@
      "vehicle": {
       "id": "50015",
       "label": "AT 5015"
+     },
+     "trip": {
+      "trip_id": "demo-trip-15",
+      "route_id": "70-203"
      }
     }
    },
@@ -586,7 +586,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-15",
-      "route_id": "NX1-203"
+      "route_id": "70-203"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -601,13 +601,9 @@
    {
     "id": "v16",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-16",
-      "route_id": "INN-202"
-     },
      "position": {
-      "latitude": -36.802055,
-      "longitude": 174.738821,
+      "latitude": -36.794314,
+      "longitude": 174.735761,
       "bearing": 315,
       "speed": 5.0
      },
@@ -615,6 +611,10 @@
      "vehicle": {
       "id": "50016",
       "label": "AT 5016"
+     },
+     "trip": {
+      "trip_id": "demo-trip-16",
+      "route_id": "WEST-201"
      }
     }
    },
@@ -623,7 +623,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-16",
-      "route_id": "INN-202"
+      "route_id": "WEST-201"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -638,13 +638,9 @@
    {
     "id": "v17",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-17",
-      "route_id": "OUT-202"
-     },
      "position": {
-      "latitude": -36.894449,
-      "longitude": 174.692733,
+      "latitude": -36.902107,
+      "longitude": 174.683912,
       "bearing": 180,
       "speed": 1.8
      },
@@ -652,6 +648,10 @@
      "vehicle": {
       "id": "50017",
       "label": "AT 5017"
+     },
+     "trip": {
+      "trip_id": "demo-trip-17",
+      "route_id": "DEV-201"
      }
     }
    },
@@ -660,7 +660,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-17",
-      "route_id": "OUT-202"
+      "route_id": "DEV-201"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -675,13 +675,9 @@
    {
     "id": "v18",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-18",
-      "route_id": "70-203"
-     },
      "position": {
-      "latitude": -36.860752,
-      "longitude": 174.829991,
+      "latitude": -36.862794,
+      "longitude": 174.838327,
       "bearing": 315,
       "speed": 1.1
      },
@@ -689,6 +685,10 @@
      "vehicle": {
       "id": "50018",
       "label": "AT 5018"
+     },
+     "trip": {
+      "trip_id": "demo-trip-18",
+      "route_id": "NX1-203"
      }
     }
    },
@@ -697,7 +697,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-18",
-      "route_id": "70-203"
+      "route_id": "NX1-203"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -712,13 +712,9 @@
    {
     "id": "v19",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-19",
-      "route_id": "WEST-201"
-     },
      "position": {
-      "latitude": -36.860303,
-      "longitude": 174.727754,
+      "latitude": -36.86227,
+      "longitude": 174.723311,
       "bearing": 90,
       "speed": 11.5
      },
@@ -726,6 +722,10 @@
      "vehicle": {
       "id": "50019",
       "label": "AT 5019"
+     },
+     "trip": {
+      "trip_id": "demo-trip-19",
+      "route_id": "INN-202"
      }
     }
    },
@@ -734,7 +734,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-19",
-      "route_id": "WEST-201"
+      "route_id": "INN-202"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -749,13 +749,9 @@
    {
     "id": "v20",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-20",
-      "route_id": "NX1-203"
-     },
      "position": {
-      "latitude": -36.875089,
-      "longitude": 174.749747,
+      "latitude": -36.879521,
+      "longitude": 174.748053,
       "bearing": 225,
       "speed": 9.6
      },
@@ -763,6 +759,10 @@
      "vehicle": {
       "id": "50020",
       "label": "AT 5020"
+     },
+     "trip": {
+      "trip_id": "demo-trip-20",
+      "route_id": "OUT-202"
      }
     }
    },
@@ -771,7 +771,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-20",
-      "route_id": "NX1-203"
+      "route_id": "OUT-202"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -786,13 +786,9 @@
    {
     "id": "v21",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-21",
-      "route_id": "INN-202"
-     },
      "position": {
-      "latitude": -36.793572,
-      "longitude": 174.707447,
+      "latitude": -36.784418,
+      "longitude": 174.700466,
       "bearing": 90,
       "speed": 2.1
      },
@@ -800,6 +796,10 @@
      "vehicle": {
       "id": "50021",
       "label": "AT 5021"
+     },
+     "trip": {
+      "trip_id": "demo-trip-21",
+      "route_id": "70-203"
      }
     }
    },
@@ -808,7 +808,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-21",
-      "route_id": "INN-202"
+      "route_id": "70-203"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -823,13 +823,9 @@
    {
     "id": "v22",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-22",
-      "route_id": "OUT-202"
-     },
      "position": {
-      "latitude": -36.8805,
-      "longitude": 174.760894,
+      "latitude": -36.885833,
+      "longitude": 174.760593,
       "bearing": 90,
       "speed": 3.7
      },
@@ -837,6 +833,10 @@
      "vehicle": {
       "id": "50022",
       "label": "AT 5022"
+     },
+     "trip": {
+      "trip_id": "demo-trip-22",
+      "route_id": "WEST-201"
      }
     }
    },
@@ -845,7 +845,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-22",
-      "route_id": "OUT-202"
+      "route_id": "WEST-201"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -860,13 +860,9 @@
    {
     "id": "v23",
     "vehicle": {
-     "trip": {
-      "trip_id": "demo-trip-23",
-      "route_id": "70-203"
-     },
      "position": {
-      "latitude": -36.891019,
-      "longitude": 174.768835,
+      "latitude": -36.898105,
+      "longitude": 174.769526,
       "bearing": 225,
       "speed": 13.3
      },
@@ -874,6 +870,10 @@
      "vehicle": {
       "id": "50023",
       "label": "AT 5023"
+     },
+     "trip": {
+      "trip_id": "demo-trip-23",
+      "route_id": "DEV-201"
      }
     }
    },
@@ -882,7 +882,7 @@
     "trip_update": {
      "trip": {
       "trip_id": "demo-trip-23",
-      "route_id": "70-203"
+      "route_id": "DEV-201"
      },
      "stop_time_update": {
       "stop_sequence": 5,
@@ -892,6 +892,388 @@
       }
      },
      "timestamp": 1765900000
+    }
+   },
+   {
+    "id": "v24",
+    "vehicle": {
+     "position": {
+      "latitude": -36.798212,
+      "longitude": 174.84434,
+      "bearing": 0,
+      "speed": 6.4
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50024",
+      "label": "AT 5024"
+     },
+     "trip": {
+      "trip_id": "demo-trip-24",
+      "route_id": "NX1-203"
+     }
+    }
+   },
+   {
+    "id": "t24",
+    "trip_update": {
+     "trip": {
+      "trip_id": "demo-trip-24",
+      "route_id": "NX1-203"
+     },
+     "stop_time_update": {
+      "stop_sequence": 5,
+      "stop_id": "7148-1",
+      "arrival": {
+       "delay": 600
+      }
+     },
+     "timestamp": 1765900000
+    }
+   },
+   {
+    "id": "v25",
+    "vehicle": {
+     "position": {
+      "latitude": -36.806798,
+      "longitude": 174.743928,
+      "bearing": 270,
+      "speed": 5.5
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50025",
+      "label": "AT 5025"
+     },
+     "trip": {
+      "trip_id": "demo-trip-25",
+      "route_id": "INN-202"
+     }
+    }
+   },
+   {
+    "id": "t25",
+    "trip_update": {
+     "trip": {
+      "trip_id": "demo-trip-25",
+      "route_id": "INN-202"
+     },
+     "stop_time_update": {
+      "stop_sequence": 5,
+      "stop_id": "1315-4",
+      "arrival": {
+       "delay": 180
+      }
+     },
+     "timestamp": 1765900000
+    }
+   },
+   {
+    "id": "v26",
+    "vehicle": {
+     "position": {
+      "latitude": -36.829699,
+      "longitude": 174.684505,
+      "bearing": 45,
+      "speed": 13.8
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50026",
+      "label": "AT 5026"
+     },
+     "trip": {
+      "trip_id": "demo-trip-26",
+      "route_id": "OUT-202"
+     }
+    }
+   },
+   {
+    "id": "t26",
+    "trip_update": {
+     "trip": {
+      "trip_id": "demo-trip-26",
+      "route_id": "OUT-202"
+     },
+     "stop_time_update": {
+      "stop_sequence": 5,
+      "stop_id": "8502-3",
+      "arrival": {
+       "delay": 180
+      }
+     },
+     "timestamp": 1765900000
+    }
+   },
+   {
+    "id": "v27",
+    "vehicle": {
+     "position": {
+      "latitude": -36.895778,
+      "longitude": 174.73451,
+      "bearing": 0,
+      "speed": 1.4
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50027",
+      "label": "AT 5027"
+     },
+     "trip": {
+      "trip_id": "demo-trip-27",
+      "route_id": "70-203"
+     }
+    }
+   },
+   {
+    "id": "t27",
+    "trip_update": {
+     "trip": {
+      "trip_id": "demo-trip-27",
+      "route_id": "70-203"
+     },
+     "stop_time_update": {
+      "stop_sequence": 5,
+      "stop_id": "7148-1",
+      "arrival": {
+       "delay": 420
+      }
+     },
+     "timestamp": 1765900000
+    }
+   },
+   {
+    "id": "v28",
+    "vehicle": {
+     "position": {
+      "latitude": -36.897323,
+      "longitude": 174.691564,
+      "bearing": 225,
+      "speed": 8.6
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50028",
+      "label": "AT 5028"
+     },
+     "trip": {
+      "trip_id": "demo-trip-28",
+      "route_id": "WEST-201"
+     }
+    }
+   },
+   {
+    "id": "t28",
+    "trip_update": {
+     "trip": {
+      "trip_id": "demo-trip-28",
+      "route_id": "WEST-201"
+     },
+     "stop_time_update": {
+      "stop_sequence": 5,
+      "stop_id": "1315-4",
+      "arrival": {
+       "delay": -30
+      }
+     },
+     "timestamp": 1765900000
+    }
+   },
+   {
+    "id": "v29",
+    "vehicle": {
+     "position": {
+      "latitude": -36.796093,
+      "longitude": 174.783832,
+      "bearing": 90,
+      "speed": 8.9
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50029",
+      "label": "AT 5029"
+     },
+     "trip": {
+      "trip_id": "demo-trip-29",
+      "route_id": "DEV-201"
+     }
+    }
+   },
+   {
+    "id": "t29",
+    "trip_update": {
+     "trip": {
+      "trip_id": "demo-trip-29",
+      "route_id": "DEV-201"
+     },
+     "stop_time_update": {
+      "stop_sequence": 5,
+      "stop_id": "8502-3",
+      "arrival": {
+       "delay": 60
+      }
+     },
+     "timestamp": 1765900000
+    }
+   },
+   {
+    "id": "v30",
+    "vehicle": {
+     "position": {
+      "latitude": -36.834181,
+      "longitude": 174.758647,
+      "bearing": 45,
+      "speed": 11.9
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50030",
+      "label": "AT 5030"
+     }
+    }
+   },
+   {
+    "id": "v31",
+    "vehicle": {
+     "position": {
+      "latitude": -36.779466,
+      "longitude": 174.757178,
+      "bearing": 315,
+      "speed": 4.4
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50031",
+      "label": "AT 5031"
+     }
+    }
+   },
+   {
+    "id": "v32",
+    "vehicle": {
+     "position": {
+      "latitude": -36.898324,
+      "longitude": 174.808241,
+      "bearing": 180,
+      "speed": 6.7
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50032",
+      "label": "AT 5032"
+     }
+    }
+   },
+   {
+    "id": "v33",
+    "vehicle": {
+     "position": {
+      "latitude": -36.821612,
+      "longitude": 174.76624,
+      "bearing": 135,
+      "speed": 13.3
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50033",
+      "label": "AT 5033"
+     }
+    }
+   },
+   {
+    "id": "v34",
+    "vehicle": {
+     "position": {
+      "latitude": -36.844544,
+      "longitude": 174.699688,
+      "bearing": 0,
+      "speed": 10.6
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50034",
+      "label": "AT 5034"
+     }
+    }
+   },
+   {
+    "id": "v35",
+    "vehicle": {
+     "position": {
+      "latitude": -36.876767,
+      "longitude": 174.789025,
+      "bearing": 45,
+      "speed": 9.7
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50035",
+      "label": "AT 5035"
+     }
+    }
+   },
+   {
+    "id": "v36",
+    "vehicle": {
+     "position": {
+      "latitude": -36.881944,
+      "longitude": 174.739306,
+      "bearing": 90,
+      "speed": 5.0
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50036",
+      "label": "AT 5036"
+     }
+    }
+   },
+   {
+    "id": "v37",
+    "vehicle": {
+     "position": {
+      "latitude": -36.887309,
+      "longitude": 174.770782,
+      "bearing": 225,
+      "speed": 8.9
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50037",
+      "label": "AT 5037"
+     }
+    }
+   },
+   {
+    "id": "v38",
+    "vehicle": {
+     "position": {
+      "latitude": -36.832648,
+      "longitude": 174.815212,
+      "bearing": 135,
+      "speed": 11.3
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50038",
+      "label": "AT 5038"
+     }
+    }
+   },
+   {
+    "id": "v39",
+    "vehicle": {
+     "position": {
+      "latitude": -36.803933,
+      "longitude": 174.806477,
+      "bearing": 135,
+      "speed": 2.8
+     },
+     "timestamp": 1765900000,
+     "vehicle": {
+      "id": "50039",
+      "label": "AT 5039"
+     }
     }
    }
   ]

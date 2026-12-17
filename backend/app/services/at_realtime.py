@@ -17,6 +17,7 @@ import httpx
 
 from app.config import Settings
 from app.schemas import StopDelay, Vehicle
+from app.services.gtfs_static import GtfsIndex
 
 SAMPLE_FEED = Path(__file__).resolve().parent.parent / "sample_data" / "realtime_sample.json"
 
@@ -58,6 +59,7 @@ def parse_vehicles(feed: dict[str, Any]) -> list[Vehicle]:
                 label=descriptor.get("label"),
                 route_id=trip.get("route_id"),
                 trip_id=trip.get("trip_id"),
+                in_service=bool(trip.get("trip_id") or trip.get("route_id")),
                 latitude=float(position["latitude"]),
                 longitude=float(position["longitude"]),
                 bearing=position.get("bearing"),
@@ -90,11 +92,35 @@ def parse_stop_delays(feed: dict[str, Any]) -> list[StopDelay]:
     return delays
 
 
+def enrich(vehicles: list[Vehicle], index: GtfsIndex) -> list[Vehicle]:
+    """Attach route number, name and mode from the static timetable."""
+    for v in vehicles:
+        route = index.route_for(v.route_id, v.trip_id)
+        if route:
+            v.route_short_name = route.short_name
+            v.route_long_name = route.long_name
+            v.mode = route.mode  # type: ignore[assignment]
+        elif v.route_id:
+            v.route_short_name = v.route_id.rsplit("-", 1)[0]
+    return vehicles
+
+
+def matches_route(v: Vehicle, query: str) -> bool:
+    q = query.strip().upper()
+    return q in {(v.route_short_name or "").upper(), (v.route_id or "").upper()}
+
+
 class RealtimeClient:
     """Fetches the combined realtime feed with a small in-memory cache."""
 
-    def __init__(self, settings: Settings, http: httpx.Client | None = None) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        http: httpx.Client | None = None,
+        gtfs: GtfsIndex | None = None,
+    ) -> None:
         self._settings = settings
+        self._gtfs = gtfs
         self._http = http or httpx.Client(timeout=10.0)
         self._cache: tuple[float, dict[str, Any]] | None = None
 
@@ -122,10 +148,20 @@ class RealtimeClient:
         self._cache = (now, data)
         return data
 
-    def vehicles(self, route_id: str | None = None) -> list[Vehicle]:
-        vehicles = parse_vehicles(self.feed())
-        if route_id:
-            vehicles = [v for v in vehicles if v.route_id == route_id]
+    def vehicles(
+        self,
+        route: str | None = None,
+        modes: set[str] | None = None,
+        in_service_only: bool = False,
+        gtfs: GtfsIndex | None = None,
+    ) -> list[Vehicle]:
+        vehicles = enrich(parse_vehicles(self.feed()), gtfs or self._gtfs or GtfsIndex())
+        if in_service_only:
+            vehicles = [v for v in vehicles if v.in_service]
+        if modes:
+            vehicles = [v for v in vehicles if v.mode in modes]
+        if route:
+            vehicles = [v for v in vehicles if matches_route(v, route)]
         return vehicles
 
     def delays_for_stops(self, stop_ids: set[str]) -> list[StopDelay]:

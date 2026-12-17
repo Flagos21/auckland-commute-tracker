@@ -1,0 +1,31 @@
+route_id,service_id,trip_id,trip_headsign,direction_id
+NX1-209,wk,demo-trip-0,Hibiscus Coast,0
+INN-209,wk,demo-trip-1,Inner Link Clockwise,0
+OUT-209,wk,demo-trip-2,Outer Link,0
+70-209,wk,demo-trip-3,Botany,0
+WEST-201,wk,demo-trip-4,Swanson,0
+DEV-201,wk,demo-trip-5,Devonport,0
+NX1-209,wk,demo-trip-6,Britomart,1
+INN-209,wk,demo-trip-7,Inner Link Anticlockwise,1
+OUT-209,wk,demo-trip-8,Outer Link,1
+70-209,wk,demo-trip-9,Britomart,1
+WEST-201,wk,demo-trip-10,Britomart,1
+DEV-201,wk,demo-trip-11,Downtown,1
+NX1-209,wk,demo-trip-12,Hibiscus Coast,0
+INN-209,wk,demo-trip-13,Inner Link Clockwise,0
+OUT-209,wk,demo-trip-14,Outer Link,0
+70-209,wk,demo-trip-15,Botany,0
+WEST-201,wk,demo-trip-16,Swanson,0
+DEV-201,wk,demo-trip-17,Devonport,0
+NX1-209,wk,demo-trip-18,Britomart,1
+INN-209,wk,demo-trip-19,Inner Link Anticlockwise,1
+OUT-209,wk,demo-trip-20,Outer Link,1
+70-209,wk,demo-trip-21,Britomart,1
+WEST-201,wk,demo-trip-22,Britomart,1
+DEV-201,wk,demo-trip-23,Downtown,1
+NX1-209,wk,demo-trip-24,Hibiscus Coast,0
+INN-209,wk,demo-trip-25,Inner Link Clockwise,0
+OUT-209,wk,demo-trip-26,Outer Link,0
+70-209,wk,demo-trip-27,Botany,0
+WEST-201,wk,demo-trip-28,Swanson,0
+DEV-201,wk,demo-trip-29,Devonport,0

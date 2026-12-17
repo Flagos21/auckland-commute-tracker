@@ -2,12 +2,35 @@ export interface Vehicle {
   vehicle_id: string;
   label: string | null;
   route_id: string | null;
+  route_short_name: string | null;
+  route_long_name: string | null;
+  mode: "bus" | "train" | "ferry" | "other";
   trip_id: string | null;
+  in_service: boolean;
   latitude: number;
   longitude: number;
   bearing: number | null;
   speed_kmh: number | null;
   timestamp: string | null;
+}
+
+export interface Route {
+  route_id: string;
+  short_name: string;
+  long_name: string | null;
+  mode: Vehicle["mode"];
+  active_vehicles: number;
+}
+
+export interface Stop {
+  stop_id: string;
+  code: string | null;
+  name: string;
+  latitude: number;
+  longitude: number;
+  routes?: string[];
+  headsigns?: string[];
+  distance_m?: number | null;
 }
 
 export interface Favorite {
@@ -77,11 +100,30 @@ export const api = {
     tokenStore.set(access_token);
   },
 
+  requestPasswordReset: (email: string) =>
+    request<{ detail: string }>("/api/auth/password-reset/request", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+  confirmPasswordReset: (token: string, new_password: string) =>
+    request<void>("/api/auth/password-reset/confirm", {
+      method: "POST",
+      body: JSON.stringify({ token, new_password }),
+    }),
+  changePassword: (current_password: string, new_password: string) =>
+    request<void>("/api/auth/change-password", {
+      method: "POST",
+      body: JSON.stringify({ current_password, new_password }),
+    }),
   me: () => request<{ id: number; email: string }>("/api/auth/me"),
-  vehicles: (routeId?: string) =>
-    request<Vehicle[]>(
-      routeId ? `/api/vehicles?route_id=${encodeURIComponent(routeId)}` : "/api/vehicles",
-    ),
+  vehicles: (includeOutOfService = false) =>
+    request<Vehicle[]>(`/api/vehicles?in_service=${includeOutOfService ? "false" : "true"}`),
+  routes: () => request<Route[]>("/api/routes"),
+  searchStops: (q: string, signal?: AbortSignal) =>
+    request<Stop[]>(`/api/stops/search?q=${encodeURIComponent(q)}`, { signal }),
+  nearbyStops: (lat: number, lon: number, radius = 1000) =>
+    request<Stop[]>(`/api/stops/nearby?lat=${lat}&lon=${lon}&radius=${radius}`),
+  stop: (id: string) => request<Stop>(`/api/stops/${encodeURIComponent(id)}`),
   favorites: () => request<Favorite[]>("/api/favorites"),
   addFavorite: (stop_id: string, label: string, delay_alert_minutes: number) =>
     request<Favorite>("/api/favorites", {

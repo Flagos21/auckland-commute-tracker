@@ -19,6 +19,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
       AT_API_KEY: ${AT_API_KEY:-}
       CORS_ORIGINS: '["http://localhost:8080"]'
+      FRONTEND_URL: http://localhost:8080
     depends_on:
       db:
         condition: service_healthy

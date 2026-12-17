@@ -69,7 +69,7 @@ def test_client_sends_key_and_caches():
     route = respx.get("https://at.test/rt").mock(return_value=httpx.Response(200, json=FEED))
     client = RealtimeClient(_live_settings())
     assert len(client.vehicles()) == 1
-    assert client.vehicles(route_id="other") == []
+    assert client.vehicles(route="other") == []
     assert route.call_count == 1
     assert route.calls[0].request.headers["Ocp-Apim-Subscription-Key"] == "k"
 
@@ -85,12 +85,16 @@ def test_vehicles_endpoint_serves_demo_data(client):
     resp = client.get("/api/vehicles")
     assert resp.status_code == 200
     assert len(resp.json()) > 0
-    filtered = client.get("/api/vehicles", params={"route_id": "INN-202"}).json()
-    assert filtered and all(v["route_id"] == "INN-202" for v in filtered)
+    filtered = client.get("/api/vehicles", params={"route": "inn"}).json()
+    assert filtered and all(v["route_short_name"] == "INN" for v in filtered)
 
 
 def test_health(client):
-    assert client.get("/api/health").json() == {"status": "ok", "demo_data": True}
+    assert client.get("/api/health").json() == {
+        "status": "ok",
+        "demo_data": True,
+        "timetable_loaded": True,
+    }
 
 
 def test_vehicles_endpoint_returns_503_when_feed_down(client):
@@ -98,7 +102,7 @@ def test_vehicles_endpoint_returns_503_when_feed_down(client):
     from app.main import app
 
     class Down:
-        def vehicles(self, route_id=None):
+        def vehicles(self, **kwargs):
             raise RealtimeUnavailable("boom")
 
     app.dependency_overrides[get_realtime_client] = lambda: Down()

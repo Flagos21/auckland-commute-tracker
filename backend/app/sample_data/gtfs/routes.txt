@@ -1,0 +1,7 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+NX1-209,AT,NX1,Hibiscus Coast Station To Britomart Via Northern Busway,3
+INN-209,AT,INN,Inner Link,3
+OUT-209,AT,OUT,Outer Link,3
+70-209,AT,70,Botany To Britomart Via Panmure,3
+WEST-201,AT,WEST,Western Line,2
+DEV-201,AT,DEV,Devonport Ferry,4

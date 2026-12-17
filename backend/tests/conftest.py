@@ -11,6 +11,7 @@ from sqlalchemy.orm import sessionmaker  # noqa: E402
 from sqlalchemy.pool import StaticPool  # noqa: E402
 
 from app.db import Base, get_db  # noqa: E402
+from app.deps import get_gtfs  # noqa: E402
 from app.main import app  # noqa: E402
 
 
@@ -30,6 +31,7 @@ def client():
             db.close()
 
     app.dependency_overrides[get_db] = _get_db
+    get_gtfs().load()  # load the bundled demo timetable synchronously
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
